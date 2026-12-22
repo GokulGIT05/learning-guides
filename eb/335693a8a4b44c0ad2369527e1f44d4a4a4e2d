@@ -1,0 +1,14 @@
+java-full-stack-ai.html
+  h_775772869902d5 1-546
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "eb335693a8a4b44c0ad2369527e1f44d4a4a4e2d",
+  "prompts": {},
+  "humans": {
+    "h_775772869902d5": {
+      "author": "Gokul Gopi <48244697+GokulGIT05@users.noreply.github.com>"
+    }
+  }
+}
