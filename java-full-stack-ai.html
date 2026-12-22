@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learning path: AI development, job skills and interview practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Source+Sans+Pro:wght@300;400;600;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --main-color: #1297AC;
+    --main-color-dark: #056B7A;
+    --main-color-dark-2: #0D7383;
+    --main-color-light: #64BBC9;
+    --main-color-light-2: #DAF5FA;
+    --main-color-light-16: #EFF4F5;
+    --main-border-color: rgba(92, 80, 80, 0.30);
+    --lighter-border-color: #D9E4E6;
+    --color-white: #FFFFFF;
+    --color-light-grey-3: #F2F2F2;
+    --color-grey: #9B9B9B;
+    --color-dark-grey-2: #5C5050;
+    --color-dark-grey: #4A4A4A;
+    --active-green: #2DBB5D;
+    --pending-orange: #E3A77A;
+    --warning-yellow: #E39410;
+    --color-red: #D57F73;
+    --color-red-2: #CF061D;
+    --color-yellow-light: #FFF4E8;
+    --body-bg: #EFF4F5;
+    --sidebar-width: 268px;
+    --menubar-height: 58px;
+  }
+
+  body {
+    font-family: 'Source Sans Pro', -apple-system, sans-serif;
+    font-size: 15px;
+    line-height: 1.62;
+    color: var(--color-dark-grey-2);
+    background: var(--body-bg);
+    min-height: 100vh;
+  }
+
+  code, pre, .mono { font-family: 'Source Code Pro', ui-monospace, monospace; }
+
+  /* ── Top bar ───────────────────────────────────────────── */
+  .menubar {
+    height: var(--menubar-height);
+    background: linear-gradient(135deg, #0D7383 0%, #1297AC 50%, #15A0B5 100%);
+    display: flex; align-items: center; gap: 14px;
+    padding: 0 22px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    position: sticky; top: 0; z-index: 20;
+  }
+  .menubar h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px; font-weight: 700; letter-spacing: 1.1px;
+    text-transform: uppercase; color: #fff;
+  }
+  .menubar .sub {
+    font-size: 12.5px; color: rgba(255,255,255,0.72);
+    border-left: 1px solid rgba(255,255,255,0.3); padding-left: 14px;
+  }
+
+  /* ── Layout ────────────────────────────────────────────── */
+  .app-body { display: flex; align-items: flex-start; }
+
+  .sidebar {
+    width: var(--sidebar-width); flex-shrink: 0;
+    background: var(--color-white);
+    border-right: 1px solid var(--lighter-border-color);
+    min-height: calc(100vh - var(--menubar-height));
+    position: sticky; top: var(--menubar-height);
+    max-height: calc(100vh - var(--menubar-height));
+    overflow-y: auto;
+    padding: 20px 0 32px;
+  }
+  .sidebar__title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px; font-weight: 700; letter-spacing: 1.1px;
+    text-transform: uppercase; color: var(--color-grey);
+    padding: 0 20px 12px;
+  }
+
+  .navitem {
+    display: block; width: 100%; text-align: left;
+    background: none; border: 0; cursor: pointer;
+    font-family: inherit; font-size: 14.5px; color: var(--color-dark-grey-2);
+    padding: 11px 18px 11px 20px;
+    border-left: 3px solid transparent;
+    display: flex; align-items: baseline; gap: 9px;
+  }
+  .navitem:hover { background: var(--main-color-light-16); }
+  .navitem.active {
+    background: var(--main-color-light-2);
+    border-left-color: var(--main-color);
+    color: var(--main-color-dark);
+  }
+  .navitem.active .navitem__name { font-weight: 700; }
+  .navitem__num {
+    font-family: 'Source Code Pro', monospace; font-size: 12px;
+    color: var(--color-grey); flex-shrink: 0; width: 13px;
+  }
+  .navitem.active .navitem__num { color: var(--main-color); }
+  .navitem__name { flex: 1; }
+  .navitem__badge {
+    font-size: 10px; font-weight: 600; letter-spacing: .3px;
+    padding: 2px 7px; border-radius: 9px; white-space: nowrap;
+    flex-shrink: 0; align-self: center;
+  }
+  .badge-doc  { background: var(--active-green); color: #fff; }
+  .badge-cmp  { background: var(--main-color-light-2); color: var(--main-color-dark); border: 1px solid var(--main-color-light); }
+  .badge-off  { background: var(--color-light-grey-3); color: #857878; border: 1px solid var(--lighter-border-color); }
+  .badge-ref  { background: var(--color-yellow-light); color: #9A6407; border: 1px solid #EFD9B8; }
+
+  .sidebar__title--more {
+    margin-top: 20px; padding-top: 15px;
+    border-top: 1px solid var(--lighter-border-color);
+  }
+
+  .sidebar__legend {
+    margin: 18px 20px 0; padding-top: 16px;
+    border-top: 1px solid var(--lighter-border-color);
+    font-size: 12px; color: var(--color-grey); line-height: 1.75;
+  }
+  .sidebar__legend b { color: var(--color-dark-grey-2); font-weight: 600; }
+
+  /* ── Content ───────────────────────────────────────────── */
+  .content { flex: 1; min-width: 0; padding: 34px 52px 90px; }
+  .stage-section { display: none; }
+  .stage-section.active { display: block; }
+
+  .stage-head { margin-bottom: 26px; }
+  .stage-head .eyebrow {
+    font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 700;
+    letter-spacing: 1.3px; text-transform: uppercase; color: var(--main-color);
+    margin-bottom: 7px;
+  }
+  .stage-head h2 {
+    font-family: 'Montserrat', sans-serif; font-size: 29px; font-weight: 700;
+    color: var(--color-dark-grey); letter-spacing: -0.3px; margin-bottom: 9px;
+  }
+  .stage-head .lede { font-size: 16.5px; color: #6B5F5F; }
+
+  h3 {
+    font-family: 'Montserrat', sans-serif; font-size: 17px; font-weight: 700;
+    color: var(--color-dark-grey); margin: 38px 0 13px;
+    padding-bottom: 8px; border-bottom: 1px solid var(--lighter-border-color);
+  }
+  h4 {
+    font-family: 'Montserrat', sans-serif; font-size: 13.5px; font-weight: 600;
+    color: var(--main-color-dark); margin: 24px 0 9px;
+  }
+  p { margin-bottom: 13px; }
+  ul, ol { margin: 0 0 14px 22px; }
+  li { margin-bottom: 7px; }
+  strong { font-weight: 700; color: var(--color-dark-grey); }
+
+  code:not(pre code) {
+    background: var(--main-color-light-16); color: var(--main-color-dark);
+    padding: 1.5px 5px; border-radius: 3px; font-size: 0.875em;
+    border: 1px solid var(--lighter-border-color);
+  }
+
+  pre {
+    background: #1B2B30; color: #E4EFF1;
+    padding: 15px 18px; border-radius: 6px; overflow-x: auto;
+    font-size: 13px; line-height: 1.62; margin-bottom: 15px;
+  }
+  pre .c  { color: #7E9BA2; font-style: italic; }
+  pre .k  { color: #7FD3E3; }
+  pre .s  { color: #B8E6A0; }
+  pre .n  { color: #F0C674; }
+  pre .hl { color: #FFD9A0; font-weight: 600; }
+
+  .card {
+    background: var(--color-white); border: 1px solid var(--lighter-border-color);
+    border-radius: 7px; padding: 17px 20px; margin-bottom: 16px;
+  }
+
+  .callout {
+    border-left: 3px solid var(--main-color); background: var(--main-color-light-2);
+    padding: 13px 17px; border-radius: 0 6px 6px 0; margin: 16px 0; font-size: 14.5px;
+  }
+  .callout.warn { border-left-color: var(--warning-yellow); background: var(--color-yellow-light); }
+  .callout.stop { border-left-color: var(--color-red-2); background: #FDF1F0; }
+  .callout__label {
+    font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 700;
+    letter-spacing: .9px; text-transform: uppercase; display: block; margin-bottom: 5px;
+    color: var(--main-color-dark);
+  }
+  .callout.warn .callout__label { color: #9A6407; }
+  .callout.stop .callout__label { color: var(--color-red-2); }
+  .callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+
+  table { border-collapse: collapse; width: 100%; margin-bottom: 17px; font-size: 13.5px; background: #fff; }
+  th, td { text-align: left; padding: 8px 11px; border: 1px solid var(--lighter-border-color); vertical-align: top; }
+  th {
+    background: var(--main-color-light-16); font-family: 'Montserrat', sans-serif;
+    font-size: 10.5px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase;
+    color: var(--color-dark-grey);
+  }
+  td code { font-size: 12.5px; }
+
+  .src {
+    display: inline-block; font-family: 'Source Code Pro', monospace;
+    font-size: 11.5px; color: #7A8C90; background: var(--color-light-grey-3);
+    border: 1px solid var(--lighter-border-color); border-radius: 3px;
+    padding: 1px 6px; margin-top: 3px;
+  }
+  .src::before { content: "source  "; color: #A7B5B8; }
+
+  .term {
+    border-bottom: 1px dotted var(--main-color); cursor: help;
+    color: var(--main-color-dark); font-weight: 600;
+  }
+
+  .flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 7px; margin: 18px 0 22px; }
+  .flow__step {
+    background: #fff; border: 1px solid var(--lighter-border-color);
+    border-radius: 6px; padding: 9px 13px; font-size: 13px; min-width: 104px;
+  }
+  .flow__step.on { border-color: var(--main-color); background: var(--main-color-light-2); }
+  .flow__step.off { opacity: .58; border-style: dashed; }
+  .flow__step b { display: block; font-family: 'Source Code Pro', monospace; font-size: 13px; }
+  .flow__step span { font-size: 11px; color: var(--color-grey); }
+  .flow__arrow { align-self: center; color: var(--main-color-light); font-size: 17px; }
+
+  .stub { text-align: center; padding: 64px 26px; color: var(--color-grey); }
+  .stub__icon { font-size: 34px; margin-bottom: 14px; opacity: .45; }
+  .stub h3 { border: 0; display: inline-block; color: var(--color-dark-grey-2); margin: 0 0 8px; }
+  .stub p { max-width: 54ch; margin: 0 auto 8px; }
+
+  .footnote { font-size: 12.5px; color: var(--color-grey); margin-top: 6px; }
+
+
+  .menubar__dates {
+    margin-left: auto; text-align: right; white-space: nowrap;
+    font-size: 11px; line-height: 1.5; color: rgba(255,255,255,0.68);
+  }
+  .menubar__dates b {
+    font-family: 'Source Code Pro', monospace; font-weight: 500;
+    color: rgba(255,255,255,0.95);
+  }
+  .facts th { width: 150px; text-transform: none; font-size: 12px; letter-spacing: 0; }
+  .scores td:nth-child(1) { width: 210px; font-weight: 600; color: var(--color-dark-grey); }
+  .scores td:nth-child(2) { width: 90px; font-family: 'Source Code Pro', monospace; white-space: nowrap; }
+  .scores tr.total td { background: var(--main-color-light-2); font-weight: 700; color: var(--main-color-dark); }
+  .content a { color: var(--main-color-dark); }
+
+  .num { font-family: 'Source Code Pro', monospace; white-space: nowrap; }
+  .chip { display: inline-block; font-size: 11.5px; font-weight: 600; border-radius: 9px; padding: 1px 9px; white-space: nowrap; border: 1px solid; }
+  .chip.have { background: #E8F7EE; color: #1E8F47; border-color: #BFE6CD; }
+  .chip.partly { background: #FFF4E8; color: #9A5F00; border-color: #F0D5B0; }
+  .chip.confirm { background: #EEF2FB; color: #3557A8; border-color: #C9D5F0; }
+  .chip.missing { background: #FDF1F0; color: #CF061D; border-color: #F1C2BC; }
+  .chip.learning { background: #F4EEFB; color: #6B3FA0; border-color: #DCCBF0; }
+  .skill th { width: 170px; text-transform: none; font-size: 12px; letter-spacing: 0; }
+  .skill ul { margin: 0 0 0 18px; } .skill li { margin-bottom: 3px; }
+  [id^="k-"] { scroll-margin-top: 76px; }
+  tr.cut td { border-bottom: 3px solid var(--main-color); }
+
+  .empty { border: 1.5px dashed #B9CDD2; border-radius: 8px; background: #fff; padding: 46px 24px; text-align: center; color: #5B6B70; font-size: 16px; }
+  .level { display: flex; align-items: baseline; gap: 12px; }
+  .level .lv { font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #fff; background: var(--main-color); border-radius: 10px; padding: 3px 11px; }
+  table.steps { table-layout: fixed; }
+  table.steps th:nth-child(1) { width: 88px; } table.steps th:nth-child(2) { width: 21%; } table.steps th:nth-child(3) { width: 27%; }
+  table.res th:nth-child(1) { width: 30%; } table.res th:nth-child(2) { width: 40%; } table.res th:nth-child(3) { width: 30%; }
+  .navitem + .sidebar__title { margin-top: 18px; }
+  table.steps.gap th:nth-child(1) { width: 21%; } table.steps.gap th:nth-child(2) { width: 9%; } table.steps.gap th:nth-child(3) { width: 22%; } table.steps.gap th:nth-child(4) { width: 34%; }
+  table.steps.prog th:nth-child(1) { width: 24%; } table.steps.prog th:nth-child(2) { width: 15%; } table.steps.prog th:nth-child(3) { width: 15%; } table.steps.prog th:nth-child(4) { width: 18%; }
+  table.steps.cov th:nth-child(1) { width: 13%; } table.steps.cov th:nth-child(2) { width: 25%; } table.steps.cov th:nth-child(3) { width: 24%; }
+  table.steps.three th:nth-child(1) { width: 25%; } table.steps.three th:nth-child(2) { width: 38%; } table.steps.three th:nth-child(3) { width: 37%; }
+  table.steps td { padding-top: 13px; padding-bottom: 13px; font-size: 15px; }
+  .n { display: inline-block; width: 28px; height: 28px; line-height: 28px; text-align: center; border-radius: 50%; background: #DAF4F9; color: #0D7383; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 13px; }
+  .tick { display: inline-flex; align-items: center; gap: 9px; cursor: pointer; }
+  .tick input { width: 18px; height: 18px; margin: 0; accent-color: #0D7383; cursor: pointer; }
+  tr.done td { background: #F3F8F9; }
+  tr.done td:not(:first-child) { opacity: .55; }
+  tr.done .n { background: #0D7383; color: #fff; }
+  .doneline { font-size: 15px; color: #5B6B70; margin: 10px 0 0; }
+  .doneline b { color: #0D7383; }
+  .t { display: block; font-size: 13px; opacity: .72; margin-top: 2px; }
+</style>
+</head>
+<body>
+<div class="menubar">
+  <h1>Learning path</h1>
+  <div class="sub">Full-stack Java developer using AI</div>
+</div>
+<div class="app-body">
+<nav class="sidebar">
+  <div class="sidebar__title">Stages</div>
+  <button class="navitem active" data-stage="1"><span class="navitem__name">Stage One - AI development</span></button>
+  <button class="navitem" data-stage="2"><span class="navitem__name">Stage Two - Advanced AI development</span></button>
+  <button class="navitem" data-stage="3"><span class="navitem__name">Stage Three - Job skills and interview practice</span></button>
+  <div class="sidebar__title">Result</div>
+  <button class="navitem" data-stage="4"><span class="navitem__name">Skill gaps and job readiness</span></button>
+  <div class="sidebar__title">Extra</div>
+  <button class="navitem" data-stage="5"><span class="navitem__name">Other resources</span></button>
+</nav>
+<main class="content">
+<section class="stage-section active" id="stage-1">
+  <div class="stage-head">
+    <div class="eyebrow">Stage One - AI development</div>
+    <h2>12 steps, from zero to building a product with AI</h2>
+    <p class="lede">Do them in order. The courses are free on <a href="https://academy.claude.com/courses" target="_blank" rel="noopener">Claude Academy</a> and take about 12 hours in all; the rest is your own practice.</p>
+    <p class="doneline"><b class="dc">0 of 0</b> steps done. Tick a step when its "Done when" is true. Ticks are saved in this browser only.</p>
+  </div>
+  <div class="callout stop"><span class="callout__label">One rule from day one</span><p>Never give AI any client code, patient data or passwords. Practise only with your own code, open-source code and made-up data.</p></div>
+  <div class="callout"><span class="callout__label">You need Claude Pro from step 3</span><p>Steps 1 and 2 work with a free Claude account, so start today. <a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener">Claude Code isn't in the free plan</a>, so buy Pro when you reach step 3. It is <a href="https://claude.com/pricing" target="_blank" rel="noopener">$20 a month</a> when billed monthly (checked on 22 Dec 2026); see the final price at checkout.</p></div>
+  <h3 class="level" id="level-1"><span class="lv">Level 1</span> Understand AI</h3>
+  <table class="steps">
+    <tr><th>Step</th><th>What</th><th>Learn</th><th>Do</th><th>Done when</th></tr>
+    <tr><td><label class="tick"><input type="checkbox" data-k="get-comfortable-with-claude" aria-label="Step 1 done"><span class="n">1</span></label></td><td><strong>Get comfortable with Claude</strong></td><td><strong><a href="https://academy.claude.com/courses/claude-101" target="_blank" rel="noopener">Claude 101</a></strong><span class="t">13 lessons · 2.5 hr · completion badge</span></td><td>Ask Claude about Java topics you already know well. Make each question clearer than the last.</td><td>You can turn a vague question into a clear one, and see the answer improve.</td></tr>
+    <tr><td><label class="tick"><input type="checkbox" data-k="learn-what-ai-can-and-can-t-do" aria-label="Step 2 done"><span class="n">2</span></label></td><td><strong>Learn what AI can and can't do</strong></td><td><strong><a href="https://academy.claude.com/courses/ai-capabilities-and-limitations" target="_blank" rel="noopener">AI capabilities and limitations</a></strong><span class="t">13 lessons · 3.5 hr · completion badge</span></td><td>Write down three wrong answers Claude gave you, and why each went wrong.</td><td>You can explain why AI can be wrong and still sound sure.</td></tr>
+  </table>
+  <h3 class="level" id="level-2"><span class="lv">Level 2</span> Start with Claude Code</h3>
+  <table class="steps">
+    <tr><th>Step</th><th>What</th><th>Learn</th><th>Do</th><th>Done when</th></tr>
+    <tr><td><label class="tick"><input type="checkbox" data-k="install-claude-code-and-learn-the-basic-way-of-working" aria-label="Step 3 done"><span class="n">3</span></label></td><td><strong>Install Claude Code and learn the basic way of working</strong></td><td><strong><a href="https://academy.claude.com/courses/claude-code-101" target="_blank" rel="noopener">Claude Code 101</a></strong><span class="t">12 lessons · 1.5 hr · completion badge</span></td><td>Buy Pro, sign in with it, and follow along in a small Java project. Just watch the last four lessons for now.</td><td>You can explore, plan, code and commit one small change without notes.</td></tr>
+    <tr><td><label class="tick"><input type="checkbox" data-k="do-small-tasks-on-code-you-didn-t-write" aria-label="Step 4 done"><span class="n">4</span></label></td><td><strong>Do small tasks on code you didn't write</strong></td><td><strong><a href="https://code.claude.com/docs/en/common-workflows" target="_blank" rel="noopener">Common workflows</a></strong><span class="t">Claude Code guide, read as you go</span></td><td>Take a small open-source Java project. Have Claude explain it, fix one bug and add tests.</td><td>You know the cause of the bug, and you added two test cases Claude missed.</td></tr>
+  </table>
+  <h3 class="level" id="level-3"><span class="lv">Level 3</span> Learn how a product is built with AI</h3>
+  <table class="steps">
+    <tr><th>Step</th><th>What</th><th>Learn</th><th>Do</th><th>Done when</th></tr>
+    <tr><td><label class="tick"><input type="checkbox" data-k="take-one-small-app-from-idea-to-release" aria-label="Step 5 done"><span class="n">5</span></label></td><td><strong>Take one small app from idea to release</strong></td><td><strong><a href="https://academy.claude.com/courses/ai-fluency-for-builders" target="_blank" rel="noopener">AI Fluency for builders</a></strong><span class="t">9 lessons · 3 hr</span></td><td>Do the course project: plan, build and ship a wait time app for a clinic.</td><td>The app works, and a few people have tried it.</td></tr>
+  </table>
+  <h3 class="level" id="level-4"><span class="lv">Level 4</span> Build your own product, like a team does</h3>
+  <table class="steps">
+    <tr><th>Step</th><th>What</th><th>Learn</th><th>Do</th><th>Done when</th></tr>
+    <tr><td><label class="tick"><input type="checkbox" data-k="write-the-spec-and-the-plan" aria-label="Step 6 done"><span class="n">6</span></label></td><td><strong>Write the spec and the plan</strong></td><td><a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/capture-intent" target="_blank" rel="noopener">Capture as intent.md</a> <span class="t" style="display:inline">4 min</span><br><a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/requirements-and-design" target="_blank" rel="noopener">Requirements and design</a> <span class="t" style="display:inline">5 min</span><br><a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/plan-mode" target="_blank" rel="noopener">Plan mode</a> <span class="t" style="display:inline">6 min</span><br><a href="https://academy.claude.com/courses/claude-code-101/the-claude-md-file" target="_blank" rel="noopener">The CLAUDE.md file</a> <span class="t" style="display:inline">10 min</span></td><td>Write what the product must do. Let Claude draft the design and the plan, and write your project rules in <code>CLAUDE.md</code>.</td><td>You corrected the plan yourself before any code was written.</td></tr>
+    <tr><td><label class="tick"><input type="checkbox" data-k="build-the-backend" aria-label="Step 7 done"><span class="n">7</span></label></td><td><strong>Build the backend</strong></td><td><a href="https://academy.claude.com/courses/claude-code-101/the-explore-plan-code-commit-workflow" target="_blank" rel="noopener">Explore, plan, code, commit</a> <span class="t" style="display:inline">8 min</span></td><td>One feature at a time with Spring Boot, a REST API and a database.</td><td>It works, and you can explain every line.</td></tr>
+    <tr><td><label class="tick"><input type="checkbox" data-k="build-the-screens" aria-label="Step 8 done"><span class="n">8</span></label></td><td><strong>Build the screens</strong></td><td><a href="https://react.dev/learn" target="_blank" rel="noopener">React: Learn</a><span class="t">React's own guide</span></td><td>Build the pages in React, connected to your own API. A backend-only role needs this step least.</td><td>A user can finish one full task on screen.</td></tr>
+    <tr><td><label class="tick"><input type="checkbox" data-k="check-everything-claude-wrote" aria-label="Step 9 done"><span class="n">9</span></label></td><td><strong>Check everything Claude wrote</strong></td><td><a href="https://academy.claude.com/courses/claude-code-101/code-review" target="_blank" rel="noopener">Code review</a> <span class="t" style="display:inline">10 min</span><br><a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/give-claude-a-feedback-loop" target="_blank" rel="noopener">Give Claude a feedback loop</a> <span class="t" style="display:inline">4 min</span></td><td>Read every change, run the tests, and look for wrong logic and security problems.</td><td>You have three real mistakes you caught and fixed. These are your interview stories.</td></tr>
+    <tr><td><label class="tick"><input type="checkbox" data-k="deliver-it" aria-label="Step 10 done"><span class="n">10</span></label></td><td><strong>Deliver it</strong></td><td><a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/ai-in-the-pr-review-loop" target="_blank" rel="noopener">AI in the PR review loop</a> <span class="t" style="display:inline">5 min</span><br><a href="https://academy.claude.com/courses/ai-native-sdlc-playbook/ci-cd-integration-and-deployment" target="_blank" rel="noopener">CI/CD integration and deployment</a> <span class="t" style="display:inline">6 min</span></td><td>Open a pull request, get it reviewed, and let a pipeline test and deploy it.</td><td>One feature has gone from idea to running product.</td></tr>
+  </table>
+  <h3 class="level" id="level-5"><span class="lv">Level 5</span> Lead a team that uses AI</h3>
+  <table class="steps">
+    <tr><th>Step</th><th>What</th><th>Learn</th><th>Do</th><th>Done when</th></tr>
+    <tr><td><label class="tick"><input type="checkbox" data-k="learn-how-ai-changes-a-whole-team" aria-label="Step 11 done"><span class="n">11</span></label></td><td><strong>Learn how AI changes a whole team</strong></td><td><strong><a href="https://academy.claude.com/courses/ai-native-sdlc-playbook" target="_blank" rel="noopener">The AI-native SDLC playbook</a></strong><span class="t">14 lessons · 1.5 hr</span></td><td>Finish the lessons you haven't read. It is written for team leads who already use Claude Code every day, so it comes last.</td><td>You can explain what changes at each stage, from planning to maintenance.</td></tr>
+    <tr><td><label class="tick"><input type="checkbox" data-k="write-one-page-of-ai-rules-for-a-team" aria-label="Step 12 done"><span class="n">12</span></label></td><td><strong>Write one page of AI rules for a team</strong></td><td>No course</td><td>Cover what may be shared with AI, who reviews its code, and what a person must always approve.</td><td>You can defend each rule in an interview.</td></tr>
+  </table>
+  <div class="callout"><span class="callout__label">Level 4: choose your own product</span><p>The choice is yours. Pick something small that needs a database, an API and a few screens, and use made-up data. You will keep building on it in Stage Two. One idea: a <strong>benefit claims tracker</strong>, a good choice if you know healthcare or benefits.</p></div>
+  <div class="callout"><span class="callout__label">Good to know</span><ul>
+    <li><strong>Pro has usage limits</strong>, every 5 hours and every week. Short daily sessions work better than one long weekend. If you reach a limit, wait for it to reset; you don't need to pay extra. Type <code>/usage</code> in Claude Code to see where you are.</li>
+    <li><strong>Don't start the advanced topics early.</strong> Longer tasks, skills, subagents and MCP come in Stage Two.</li>
+  </ul></div>
+</section>
+
+<section class="stage-section" id="stage-2">
+  <div class="stage-head">
+    <div class="eyebrow">Stage Two - Advanced AI development</div>
+    <h2>7 more steps, to lead with AI and build it in</h2>
+    <p class="lede">Start this once Stage One is done. The courses are free and take about 7 hours in all.</p>
+    <p class="doneline"><b class="dc">0 of 0</b> steps done. Tick a step when its "Done when" is true. Ticks are saved in this browser only.</p>
+  </div>
+  <div class="callout"><span class="callout__label">Level 7: you don't need to buy API credit</span><ul>
+    <li><strong>The free way:</strong> read or watch the courses, and practise with a free AI model that runs on your own laptop, using <a href="https://ollama.com/" target="_blank" rel="noopener">Ollama</a>. <a href="https://docs.spring.io/spring-ai/reference/api/chat/ollama-chat.html" target="_blank" rel="noopener">Spring AI works with it</a>, so you stay in Java. Its answers will be weaker than Claude's, which is fine for learning.</li>
+    <li><strong>Only if you want to:</strong> running the courses' own code against Claude needs API credit, which is <a href="https://support.claude.com/en/articles/9876003" target="_blank" rel="noopener">billed separately from Pro</a>.</li>
+    <li><strong>Python:</strong> most of the course code is in Python. Reading it is enough for steps 17 and 19. Step 18 expects basic Python.</li>
+  </ul></div>
+  <h3 class="level" id="level-6"><span class="lv">Level 6</span> Get strong with Claude Code</h3>
+  <table class="steps">
+    <tr><th>Step</th><th>What</th><th>Learn</th><th>Do</th><th>Done when</th></tr>
+    <tr><td><label class="tick"><input type="checkbox" data-k="give-claude-longer-tasks" aria-label="Step 13 done"><span class="n">13</span></label></td><td><strong>Give Claude longer tasks</strong></td><td><strong><a href="https://academy.claude.com/courses/claude-code-in-action" target="_blank" rel="noopener">Claude Code in action</a></strong><span class="t">9 lessons · 1 hr · completion badge</span></td><td>Give Claude one bigger task in your product. Set what it may do without asking.</td><td>You can prove the result is right without doing the work again.</td></tr>
+    <tr><td><label class="tick"><input type="checkbox" data-k="teach-claude-your-way-of-working" aria-label="Step 14 done"><span class="n">14</span></label></td><td><strong>Teach Claude your way of working</strong></td><td><strong><a href="https://academy.claude.com/courses/introduction-to-agent-skills" target="_blank" rel="noopener">Introduction to agent skills</a></strong><span class="t">6 lessons · 1 hr</span></td><td>Turn something you keep explaining into a skill, such as how you write tests.</td><td>Claude uses the skill without being told.</td></tr>
+    <tr><td><label class="tick"><input type="checkbox" data-k="split-big-work-into-parts" aria-label="Step 15 done"><span class="n">15</span></label></td><td><strong>Split big work into parts</strong></td><td><strong><a href="https://academy.claude.com/courses/introduction-to-subagents" target="_blank" rel="noopener">Introduction to subagents</a></strong><span class="t">4 lessons · 45 min</span></td><td>Create a subagent that reviews your code.</td><td>You can say when a subagent helps and when it doesn't.</td></tr>
+    <tr><td><label class="tick"><input type="checkbox" data-k="lead-people-and-ai-together" aria-label="Step 16 done"><span class="n">16</span></label></td><td><strong>Lead people and AI together</strong></td><td><strong><a href="https://academy.claude.com/courses/building-effective-human-agent-teams" target="_blank" rel="noopener">Building effective human-agent teams</a></strong><span class="t">5 lessons · 45 min · completion badge</span></td><td>Improve your page of team rules from step 12: which work goes to AI, and which stays with people.</td><td>You can explain how you would lead a team that works with AI.</td></tr>
+  </table>
+  <h3 class="level" id="level-7"><span class="lv">Level 7</span> Put AI inside a product: the basics</h3>
+  <table class="steps">
+    <tr><th>Step</th><th>What</th><th>Learn</th><th>Do</th><th>Done when</th></tr>
+    <tr><td><label class="tick"><input type="checkbox" data-k="call-an-ai-model-from-an-application" aria-label="Step 17 done"><span class="n">17</span></label></td><td><strong>Call an AI model from an application</strong></td><td><strong><a href="https://academy.claude.com/courses/claude-platform-101" target="_blank" rel="noopener">Claude Platform 101</a></strong><span class="t">13 lessons · 1.5 hr · completion badge</span></td><td>Add one small AI feature to your product in Java, with <a href="https://spring.io/projects/spring-ai" target="_blank" rel="noopener">Spring AI</a> and a free model on your laptop.</td><td>The feature works, and you can explain what drives the cost of a call and what happens when it fails.</td></tr>
+    <tr><td><label class="tick"><input type="checkbox" data-k="connect-ai-to-other-systems" aria-label="Step 18 done"><span class="n">18</span></label></td><td><strong>Connect AI to other systems</strong></td><td><strong><a href="https://academy.claude.com/courses/introduction-to-model-context-protocol" target="_blank" rel="noopener">Introduction to Model Context Protocol</a></strong><span class="t">10 lessons · 1 hr · completion badge</span></td><td>Learn basic Python first. Build the course's small server, test it with the built-in inspector, then <a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener">connect it to Claude Code</a>. Just read the chat app lessons.</td><td>You can explain what MCP is for, and when you would use it.</td></tr>
+    <tr><td><label class="tick"><input type="checkbox" data-k="test-whether-ai-answers-are-good-enough" aria-label="Step 19 done"><span class="n">19</span></label></td><td><strong>Test whether AI answers are good enough</strong></td><td><strong><a href="https://academy.claude.com/courses/introduction-to-evals" target="_blank" rel="noopener">Introduction to evals</a></strong><span class="t">4 lessons · 1 hr · completion badge</span></td><td>Write ten test questions with the right answers for your AI feature, and score it.</td><td>You can show the score, and say what you changed to improve it.</td></tr>
+  </table>
+  </section>
+
+<section class="stage-section" id="stage-3">
+  <div class="stage-head">
+    <div class="eyebrow">Stage Three - Job skills and interview practice</div>
+    <h2>8 steps, to get ready for the interview</h2>
+    <p class="lede">These are skills that the Bengaluru job openings ask for and the first two stages don't fully cover. Keep building the same product, with Claude Code.</p>
+    <p class="doneline"><b class="dc">0 of 0</b> steps done. Tick a step when its "Done when" is true. Ticks are saved in this browser only.</p>
+  </div>
+  <h3 class="level" id="skill-gaps"><span class="lv">Start here</span> Your skill gaps and the topics to learn</h3>
+  <table class="steps gap">
+    <tr><th>Skill gap</th><th>Job openings</th><th>On your resume</th><th>Topics to learn</th><th>Where to start</th></tr>
+    <tr><td><strong>AWS</strong></td><td>21 of 28</td><td>Not named</td><td>IAM, EC2 or ECS, S3, RDS, Lambda, API Gateway, CloudWatch</td><td>Step 24</td></tr>
+    <tr><td><strong>System design</strong></td><td>20 of 28</td><td>Led development and planning; no design work described</td><td>Scaling, caching, queues, distributed systems, what happens when a part fails</td><td>Step 25</td></tr>
+    <tr><td><strong>Leading and mentoring</strong></td><td>17 of 28</td><td>"Team leadership", with no details</td><td>Mentoring, code review, working with stakeholders, explaining a decision</td><td>Step 26</td></tr>
+    <tr><td><strong>Security and login</strong></td><td>16 of 28</td><td>Not named</td><td>Spring Security, JWT, OAuth2, single sign-on, OWASP Top Ten</td><td>Step 20</td></tr>
+    <tr><td><strong>Kafka and events</strong></td><td>16 of 28</td><td>Not named</td><td>Topics, partitions, consumer groups, retries, duplicate messages</td><td>Step 22</td></tr>
+    <tr><td><strong>Performance tuning</strong></td><td>15 of 28</td><td>Fast root-cause work; tuning not named</td><td>Indexes, execution plans, caching, memory, profiling</td><td>Step 23</td></tr>
+    <tr><td><strong>Docker and Kubernetes</strong></td><td>14 of 28</td><td>Not named</td><td>Images, containers, Docker Compose; then pods, deployments, services</td><td>Step 21</td></tr>
+    <tr><td><strong>Design patterns</strong></td><td>10 of 28</td><td>Not named</td><td>SOLID, the common patterns, and where Spring uses them</td><td>Study it yourself</td></tr>
+    <tr><td><strong>NoSQL databases</strong></td><td>9 of 28</td><td>Not named</td><td>MongoDB and Redis, and when to choose them over SQL</td><td>Study it yourself</td></tr>
+    <tr><td><strong>Monitoring</strong></td><td>7 of 28</td><td>Not named</td><td>Logs, metrics, tracing, useful alerts</td><td>Study it yourself</td></tr>
+  </table>
+  <div class="callout warn"><span class="callout__label">The steps below are only a starting point</span><p>Use them as a reference to begin each skill, not as the full list. The table above is your real target: learn every topic in it, in more depth than the steps go. If you have already used any of these at work, tell me, because then it isn't a gap.</p></div>
+  <div class="callout"><span class="callout__label">When to do this</span><ul>
+    <li><strong>Run it alongside Stage Two.</strong> Don't wait for Stage Two to finish. If time is short, do this stage before level 7.</li>
+    <li><strong>Start applying early.</strong> After step 7, apply to jobs close to the work you have already done. You don't need all three stages first.</li>
+    <li><strong>Say it as it is.</strong> On your resume and in interviews, call this a personal project. It is not client work.</li>
+  </ul></div>
+  <div class="callout"><span class="callout__label">AWS: open the account only at step 24</span><p><a href="https://aws.amazon.com/free/" target="_blank" rel="noopener">AWS gives new customers up to $200 in credits</a> on its Free plan, for up to 6 months, and doesn't charge you unless you move to a paid plan (checked on 22 Dec 2026). The 6 months start when you open the account.</p></div>
+  <h3 class="level" id="level-8"><span class="lv">Level 8</span> Add what the job openings ask for to your product</h3>
+  <table class="steps">
+    <tr><th>Step</th><th>What</th><th>Learn</th><th>Do</th><th>Done when</th></tr>
+    <tr><td><label class="tick"><input type="checkbox" data-k="make-it-secure" aria-label="Step 20 done"><span class="n">20</span></label></td><td><strong>Make it secure</strong><span class="t">in 16 of 28 job openings</span></td><td><a href="https://spring.io/guides/gs/securing-web" target="_blank" rel="noopener">Spring: securing a web app</a><br><a href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener">OWASP Top Ten</a><span class="t">Free guides</span></td><td>Add login with JWT to your API. Then check the product against the OWASP Top Ten.</td><td>A user can see only their own data, and you can explain how the login works.</td></tr>
+    <tr><td><label class="tick"><input type="checkbox" data-k="run-it-in-docker" aria-label="Step 21 done"><span class="n">21</span></label></td><td><strong>Run it in Docker</strong><span class="t">in 14 of 28 job openings</span></td><td><a href="https://docs.docker.com/get-started/" target="_blank" rel="noopener">Docker: get started</a><br><a href="https://kubernetes.io/docs/tutorials/kubernetes-basics/" target="_blank" rel="noopener">Kubernetes basics</a><span class="t">Free guides</span></td><td>Put the backend, the screens and the database in containers. Only learn the basics of Kubernetes.</td><td>One command starts the whole product, and you can say what Kubernetes adds.</td></tr>
+    <tr><td><label class="tick"><input type="checkbox" data-k="send-events-with-kafka" aria-label="Step 22 done"><span class="n">22</span></label></td><td><strong>Send events with Kafka</strong><span class="t">in 16 of 28 job openings</span></td><td><a href="https://kafka.apache.org/quickstart/" target="_blank" rel="noopener">Kafka quickstart</a><br><a href="https://spring.io/projects/spring-kafka" target="_blank" rel="noopener">Spring for Apache Kafka</a><span class="t">Free guides</span></td><td>Run Kafka in Docker. Send a message when something important changes, and act on it in another part of the product.</td><td>You can explain when to use a message instead of a REST call, and what happens if one arrives twice.</td></tr>
+    <tr><td><label class="tick"><input type="checkbox" data-k="make-a-slow-part-fast" aria-label="Step 23 done"><span class="n">23</span></label></td><td><strong>Make a slow part fast</strong><span class="t">in 15 of 28 job openings</span></td><td><a href="https://use-the-index-luke.com/" target="_blank" rel="noopener">Use The Index, Luke</a><span class="t">Free online book</span></td><td>Load a large amount of made-up data. Find the slowest query, fix it, and time it before and after.</td><td>You have one true example with both numbers.</td></tr>
+    <tr><td><label class="tick"><input type="checkbox" data-k="run-it-on-aws" aria-label="Step 24 done"><span class="n">24</span></label></td><td><strong>Run it on AWS</strong><span class="t">in 21 of 28 job openings</span></td><td><a href="https://skillbuilder.aws/" target="_blank" rel="noopener">AWS Skill Builder</a><span class="t">Free courses; choose the free ones</span></td><td>Put the product and its database on AWS, using the pipeline from step 10. <a href="https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html" target="_blank" rel="noopener">Set a budget alert</a> first.</td><td>It runs on AWS, and you can draw how the parts connect.</td></tr>
+  </table>
+  <h3 class="level" id="level-9"><span class="lv">Level 9</span> Think and speak like a senior engineer</h3>
+  <table class="steps">
+    <tr><th>Step</th><th>What</th><th>Learn</th><th>Do</th><th>Done when</th></tr>
+    <tr><td><label class="tick"><input type="checkbox" data-k="practise-system-design" aria-label="Step 25 done"><span class="n">25</span></label></td><td><strong>Practise system design</strong><span class="t">in 20 of 28 job openings</span></td><td><a href="https://github.com/donnemartin/system-design-primer" target="_blank" rel="noopener">System Design Primer</a><span class="t">Free guide</span></td><td>Do one design a week, on paper and aloud. Make one of them a system you worked on, without client details.</td><td>You can talk through two designs for 45 minutes each, with a drawing.</td></tr>
+    <tr><td><label class="tick"><input type="checkbox" data-k="write-your-leadership-stories" aria-label="Step 26 done"><span class="n">26</span></label></td><td><strong>Write your leadership stories</strong><span class="t">in 17 of 28 job openings</span></td><td>No course</td><td>Write three true stories from your own work: someone you helped, a hard production problem, and a decision you made.</td><td>Each story takes two minutes and says what changed because of you.</td></tr>
+  </table>
+  <h3 class="level" id="level-10"><span class="lv">Level 10</span> Practise the interview</h3>
+  <table class="steps">
+    <tr><th>Step</th><th>What</th><th>Learn</th><th>Do</th><th>Done when</th></tr>
+    <tr><td><label class="tick"><input type="checkbox" data-k="do-mock-interviews" aria-label="Step 27 done"><span class="n">27</span></label></td><td><strong>Do mock interviews</strong></td><td>No course</td><td>Do three with another person: Java and Spring coding without AI, system design, and leadership. Include one honest answer about any gap in your work history.</td><td>You finish all three without notes, and you have fixed what went wrong.</td></tr>
+  </table>
+  </section>
+
+<section class="stage-section" id="stage-4">
+  <div class="stage-head">
+    <div class="eyebrow">Skill gaps and job readiness</div>
+    <h2>What each stage closes, and where it leaves you</h2>
+    <p class="lede">Your resume compared with 28 job openings in Bengaluru, read on 22 Dec 2026.</p>
+  </div>
+  <h3 id="ready-numbers">1. How far each stage takes you</h3>
+  <table class="steps prog">
+    <tr><th>Where you are</th><th>Covered</th><th>Partly</th><th>Not covered</th><th>Openings you cover 80% or more of</th></tr>
+    <tr><td><strong>Today, from your resume</strong></td><td><strong>28%</strong></td><td>27%</td><td>45%</td><td>0 of 28</td></tr>
+    <tr><td><strong>After Stage One</strong></td><td><strong>62%</strong></td><td>9%</td><td>29%</td><td>3 of 28</td></tr>
+    <tr><td><strong>After Stage Two</strong></td><td><strong>63%</strong></td><td>9%</td><td>28%</td><td>4 of 28</td></tr>
+    <tr><td><strong>After Stage Three</strong></td><td><strong>83%</strong></td><td>4%</td><td>13%</td><td>17 of 28</td></tr>
+  </table>
+  <p><strong>Covered</strong> means the skill is on your resume or you have practised it in your product. The percentages count every must-have in the 28 job openings. They show how much of what these jobs ask for you cover, not your chance of getting a job.</p>
+  <h3 id="ready-stages">2. The gap in each stage, and how it is covered</h3>
+  <p>The number after each skill is how many of the 28 job openings mention it.</p>
+  <table class="steps cov">
+    <tr><th>Stage</th><th>Gap it works on</th><th>How it covers the gap</th><th>What you can show</th><th>Still open</th></tr>
+    <tr><td><strong>Stage One</strong></td><td>React or Angular (22), REST APIs and microservices (22), CI/CD (21), Spring Boot (20), automated testing (19), code review (18), AI coding tools (6)</td><td>You build one product from idea to release with Claude Code, and check everything it writes.</td><td>A working product with tests and a pipeline, and three mistakes you caught in AI-written code.</td><td>AWS, system design, leading people, security, Kafka, performance and Docker.</td></tr>
+    <tr><td><strong>Stage Two</strong></td><td>Building AI into a product (6), and leading a team that uses AI.</td><td>You add an AI feature to the product, score its answers, and write how a team should use AI.</td><td>An AI feature in Java with a test score, and a page of AI rules you can defend.</td><td>The same list. Few job openings ask for these skills, so the numbers hardly move. This stage makes you stand out.</td></tr>
+    <tr><td><strong>Stage Three</strong></td><td>AWS or Azure (21), system design (20), leading and mentoring (17), security (16), Kafka (16), performance (15), Docker and Kubernetes (14)</td><td>You add these to the same product, then practise designs, stories and interviews.</td><td>A secure product running on AWS, two designs, and three true stories from your work.</td><td>Design patterns (10), NoSQL (9), Python beyond the basics (8), monitoring (7). Leading people stays partly covered until your stories show it.</td></tr>
+  </table>
+  <h3 id="ready-skills">3. The skills you will have after Stage Three</h3>
+  <table class="steps three">
+    <tr><th>Kind of strength</th><th>Your skills</th><th>How to use it in an interview</th></tr>
+    <tr><td><strong>Your real work experience</strong><span class="t">the strongest</span></td><td>Java, SQL and Oracle, Hibernate, production support, Agile, and your years in the industry</td><td>Lead with this. You can describe real production problems that you solved yourself.</td></tr>
+    <tr><td><strong>What makes you different</strong></td><td>Building with Claude Code, checking what it writes, adding AI to a product, and setting rules for a team</td><td>Tell the story of a mistake the AI made, how you noticed, and how you fixed it.</td></tr>
+    <tr><td><strong>Practised in your product</strong></td><td>Spring Boot, REST APIs, React, automated tests, CI/CD, security, Docker, Kafka and AWS</td><td>Show the product running. Say clearly that it is a personal project.</td></tr>
+    <tr><td><strong>Depends on your stories</strong></td><td>System design, mentoring and leading people</td><td>Use true examples from your own projects. Of the 12 job openings asking for 8 or more years, 11 want design and all 12 want mentoring or leading.</td></tr>
+  </table>
+  <h3 id="ready-jobs">4. Where your chances are strongest</h3>
+  <table class="steps three">
+    <tr><th>Role</th><th>Your chance after Stage Three</th><th>Why</th></tr>
+    <tr><td><strong>Java backend developer using AI</strong></td><td><strong>Strong, where the job has no experience limit</strong></td><td>It is closest to the work on your resume, and React matters least here.</td></tr>
+    <tr><td><strong>Lead engineer in a team that uses AI</strong></td><td><strong>Strong, if your leadership stories are good</strong></td><td>These jobs ask for long experience, so your years of work help you instead of ruling you out.</td></tr>
+    <tr><td><strong>Full-stack developer using AI</strong></td><td><strong>Good</strong></td><td>You will cover the skills, but React will be your newest one, and other candidates will have used it at work.</td></tr>
+  </table>
+  <p>These ratings are my judgement, not a figure from the job openings. After Stage Three you would cover 80% or more of the must-haves in 17 of the 28 job openings, and 10 of those set no upper limit on experience. They are from Version 1, Fidelity Investments, Northern Trust, JPMorganChase, Goldman Sachs, Eurofins (two), Okta, 10XTD and Stripe. These jobs may be closed by then, so look for the same kind of job.</p>
+  <div class="callout"><span class="callout__label">In short</span><p>After Stage Three you have a strong case for Java backend and lead roles in teams that use AI. No course list can promise a job, so start applying after step 7 and learn from each interview.</p></div>
+</section>
+
+<section class="stage-section" id="stage-5">
+  <div class="stage-head">
+    <div class="eyebrow">Other resources</div>
+    <h2>Extra courses and videos</h2>
+    <p class="lede">These are optional. Follow the three stages first, and use these when you want the same topic explained another way.</p>
+  </div>
+  <h3 class="level" id="res-udemy"><span class="lv">Udemy</span> Paid courses</h3>
+  <table class="steps res">
+    <tr><th>Resource</th><th>What it covers</th><th>Use it with</th></tr>
+    <tr><td><strong><a href="https://www.udemy.com/course/claude-code-the-practical-guide/?couponCode=KEEPLEARNING" target="_blank" rel="noopener">Claude Code - The Practical Guide</a></strong></td><td>Claude Code from the basics to subagents, skills, MCP and hooks, with one full example project.</td><td>Levels 2 and 6. Start it after step 3.</td></tr>
+    <tr><td><strong><a href="https://www.udemy.com/course/claude-aiagents-cowork-masterclass/?couponCode=KEEPLEARNING" target="_blank" rel="noopener">Claude AI Agents and Cowork Masterclass</a></strong></td><td>Using Claude chat, Cowork and Claude Code to automate everyday work, such as web tasks, PDFs and Excel.</td><td>After Stage One. It is more about office work than building software.</td></tr>
+  </table>
+  <h3 class="level" id="res-youtube"><span class="lv">YouTube</span> Free videos</h3>
+  <table class="steps res">
+    <tr><th>Resource</th><th>What it covers</th><th>Use it with</th></tr>
+    <tr><td><strong><a href="https://youtu.be/OYvlznJ4IZQ" target="_blank" rel="noopener">20 AI Concepts Explained in 40 Minutes</a></strong><span class="t">Gaurav Sen · 44 min</span></td><td>The words you will hear in every AI discussion: LLM, tokens, RAG, vector database, MCP, agents.</td><td>Level 1. Watch it again before an interview.</td></tr>
+    <tr><td><strong><a href="https://youtu.be/QoQBzR1NIqI" target="_blank" rel="noopener">Claude Code Full Course 4 Hours: Build &amp; Sell (2026)</a></strong><span class="t">Nick Saraev · 4 hr 11 min</span></td><td>Setup, a first web app, CLAUDE.md, context, skills, MCP, subagents and git worktrees.</td><td>Levels 2 and 6. Use the chapters; you don't need all 4 hours. Skip the parts about selling.</td></tr>
+    <tr><td><strong><a href="https://youtu.be/GzZUVxVSymg" target="_blank" rel="noopener">4 ways to Save your Tokens 10x</a></strong><span class="t">AI Coach John · 25 min · in Tamil</span></td><td>What tokens are, and how to use fewer: prompt design, prompt caching, choosing a model, shorter answers.</td><td>After step 3, when you start reaching the Pro usage limits.</td></tr>
+    <tr><td><strong><a href="https://youtu.be/zFXUxjlOCoo" target="_blank" rel="noopener">How to answer any system design interview question?</a></strong><span class="t">Design Gurus · 1 hr 38 min</span></td><td>A template you can follow for any system design question.</td><td>Step 25, before your first practice design.</td></tr>
+  </table>
+</section>
+</main>
+</div>
+<script>
+  (function () {
+    var items = Array.prototype.slice.call(document.querySelectorAll('.navitem[data-stage]'));
+    var sections = Array.prototype.slice.call(document.querySelectorAll('.stage-section'));
+    function show(stage) {
+      items.forEach(function (i) { i.classList.toggle('active', i.dataset.stage === stage); });
+      sections.forEach(function (s) { s.classList.toggle('active', s.id === 'stage-' + stage); });
+      window.scrollTo(0, 0);
+      if (history.replaceState) history.replaceState(null, '', '#' + stage);
+    }
+    items.forEach(function (item) { item.addEventListener('click', function () { show(item.dataset.stage); }); });
+    document.querySelectorAll('[data-go]').forEach(function (a) {
+      a.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        var p = a.getAttribute('data-go').split(':');
+        show(p[0]);
+        var t = p[1] && document.getElementById(p[1]);
+        if (t) t.scrollIntoView();
+      });
+    });
+    var initial = (window.location.hash || '').replace('#', '');
+    if (initial && document.getElementById('stage-' + initial)) show(initial);
+  })();
+</script>
+<script>
+(function () {
+  var KEY = 'learning-path-ticks', saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  function show() {
+    document.querySelectorAll('.stage-section').forEach(function (s) {
+      var b = s.querySelectorAll('.tick input'), c = s.querySelector('.dc');
+      if (c) c.textContent = s.querySelectorAll('.tick input:checked').length + ' of ' + b.length;
+    });
+  }
+  document.querySelectorAll('.tick input').forEach(function (i) {
+    var row = i.closest('tr');
+    i.checked = !!saved[i.dataset.k]; row.classList.toggle('done', i.checked);
+    i.addEventListener('change', function () {
+      if (i.checked) saved[i.dataset.k] = 1; else delete saved[i.dataset.k];
+      row.classList.toggle('done', i.checked);
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+      show();
+    });
+  });
+  show();
+})();
+</script>
+</body>
+</html>
